@@ -118,3 +118,18 @@ def test_new_suppression_prefix(tmp_path):
     f = tmp_path / "s.py"
     f.write_text("URL = 'http://legacy-printer.office.lan/'  # secure-vibe-coding: ignore[SV-NET-001] LAN device\n")
     assert not secscan.scan_paths([str(f)], RULES)
+
+
+def test_plaintext_url_rule_skips_internal_hosts(tmp_path):
+    """Compose/K8s service names and private IPs must not push agents to https:// (it breaks e.g. Postgres)."""
+    f = tmp_path / "docker-compose.yml"
+    f.write_text("services:\n  api:\n    environment:\n"
+                 "      DB_URL: http://db:5432\n      BACKEND: http://api:8080/v1\n"
+                 "      CACHE: http://10.0.0.5:6379\n      SVC: http://users.default.svc.cluster.local/\n")
+    assert [x for x in secscan.scan_paths([str(f)], RULES) if x.rule_id == "SV-NET-001"] == []
+
+
+def test_plaintext_url_rule_still_flags_public_hosts(tmp_path):
+    f = tmp_path / "client.py"
+    f.write_text('API = "http://api.payments-provider.com/v1"\n')
+    assert any(x.rule_id == "SV-NET-001" for x in secscan.scan_paths([str(f)], RULES))
