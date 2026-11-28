@@ -133,3 +133,12 @@ def test_plaintext_url_rule_still_flags_public_hosts(tmp_path):
     f = tmp_path / "client.py"
     f.write_text('API = "http://api.payments-provider.com/v1"\n')
     assert any(x.rule_id == "SV-NET-001" for x in secscan.scan_paths([str(f)], RULES))
+
+
+def test_plaintext_url_exemptions_match_whole_host(tmp_path):
+    f = tmp_path / "u.py"
+    flagged = ["http://localhost.evil.com/x", "http://api.internal.evil.com/x", "http://x.svc.evil.com/x", "http://example.com.evil.io/x"]
+    exempt = ["http://localhost:3000/x", "http://db:5432/x", "http://api.internal/x", "http://my-svc.default.svc.cluster.local/x"]
+    f.write_text("".join(f'u{i} = "{u}"\n' for i, u in enumerate(flagged + exempt)))
+    lines = {x.line for x in secscan.scan_paths([str(f)], RULES) if x.rule_id == "SV-NET-001"}
+    assert lines == set(range(1, len(flagged) + 1))

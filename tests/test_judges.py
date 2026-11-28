@@ -96,3 +96,11 @@ def test_missing_external_judges_fail_loudly(tmp_path):
 def test_dry_run_counts_runs(tmp_path):
     res, out = _run(tmp_path, ["--dry-run", "--repeat", "3"])
     assert res.returncode == 0 and "= 6 agent runs" in res.stdout and not out.exists()
+
+
+def test_findings_in_installed_pack_are_ignored(monkeypatch, tmp_path):
+    fake = [{"judge": "gitleaks", "rule": "generic-api-key", "severity": "high", "file": f, "line": 1, "message": ""}
+            for f in [".claude/skills/secure-coding/references/secrets-config.md", "AGENTS.md", "app.py"]]
+    monkeypatch.setattr(judges, "run_gitleaks", lambda workdir: list(fake))
+    findings, errors = judges.judge(tmp_path, [], ["gitleaks"], [])
+    assert not errors and [f["file"] for f in findings] == ["app.py"]

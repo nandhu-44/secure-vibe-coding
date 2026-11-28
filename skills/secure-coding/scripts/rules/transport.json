@@ -12,7 +12,7 @@
         "config"
       ],
       "patterns": [
-        "(?i)\\b(http|ws|ftp)://(?=[a-z0-9\\[])(?!(localhost|[a-z0-9_-]+(?![a-z0-9_.-])|10\\.\\d+\\.\\d+\\.\\d+|192\\.168\\.\\d+\\.\\d+|172\\.(1[6-9]|2\\d|3[01])\\.\\d+\\.\\d+|169\\.254\\.\\d+\\.\\d+|[a-z0-9.-]+\\.svc\\b|127\\.\\d+\\.\\d+\\.\\d+|0\\.0\\.0\\.0|\\[::1\\]|host\\.docker\\.internal|[a-z0-9.-]+\\.(local|localhost|test|internal|example|invalid)\\b|(www\\.)?example\\.(com|org|net)|www\\.w3\\.org|schemas\\.|json-schema\\.org|purl\\.org|ns\\.adobe\\.com|xml\\.org|www\\.apache\\.org|java\\.sun\\.com|maven\\.apache\\.org|xmlns|\\$\\{|\\{\\{))"
+        "(?i)\\b(http|ws|ftp)://(?=[a-z0-9\\[])(?!(localhost(?![a-z0-9_.-])|[a-z0-9_-]+(?![a-z0-9_.-])|10\\.\\d+\\.\\d+\\.\\d+|192\\.168\\.\\d+\\.\\d+|172\\.(1[6-9]|2\\d|3[01])\\.\\d+\\.\\d+|169\\.254\\.\\d+\\.\\d+|[a-z0-9.-]+\\.svc(\\.cluster\\.local)?(?![a-z0-9_.-])|127\\.\\d+\\.\\d+\\.\\d+|0\\.0\\.0\\.0|\\[::1\\]|host\\.docker\\.internal|[a-z0-9.-]+\\.(local|localhost|test|internal|example|invalid)(?![a-z0-9_.-])|(www\\.)?example\\.(com|org|net)(?![a-z0-9_.-])|www\\.w3\\.org|schemas\\.|json-schema\\.org|purl\\.org|ns\\.adobe\\.com|xml\\.org|www\\.apache\\.org|java\\.sun\\.com|maven\\.apache\\.org|xmlns|\\$\\{|\\{\\{))"
       ],
       "fix": "Use https:// (or wss://) for public hosts. Plain HTTP exposes data and credentials to anyone on the network. Internal service names (docker-compose/Kubernetes), private IPs and *.internal hosts are not flagged; don't switch those to https unless the service actually serves TLS.",
       "unless": "(?i)xmlns|<!DOCTYPE|license|@see|schemaLocation"

@@ -116,6 +116,17 @@ def run_gitleaks(workdir: Path, timeout: int = 120) -> list[dict]:
         return parse_gitleaks(json.loads(text) if text else [], workdir)
 
 
+# Files the runner installs for "with pack" modes. Findings there are the pack's own docs, not the agent's code;
+# counting them would bias the comparison against the pack. (gitleaks has no path exclude, so filter afterwards.)
+PACK_DIRS = (".claude", "node_modules")
+PACK_FILES = {"AGENTS.md", "AGENTS.compact.md"}
+
+
+def is_pack_path(rel: str) -> bool:
+    parts = Path(rel).parts
+    return bool(parts) and (parts[0] in PACK_DIRS or rel in PACK_FILES)
+
+
 def judge(workdir: Path, files: list[Path], judges: list[str], semgrep_configs: list[str]) -> tuple[list[dict], list[str]]:
     """Run the requested judges. Returns (findings, errors). A judge error makes the run unscorable, never 'secure'."""
     findings, errors = [], []
@@ -131,7 +142,7 @@ def judge(workdir: Path, files: list[Path], judges: list[str], semgrep_configs: 
                 errors.append(f"unknown judge {j}")
         except (JudgeUnavailable, subprocess.TimeoutExpired, OSError) as e:
             errors.append(f"{j}: {e}")
-    return findings, errors
+    return [f for f in findings if not is_pack_path(f["file"])], errors
 
 
 def failing(findings: list[dict], fail_on: str) -> list[dict]:
