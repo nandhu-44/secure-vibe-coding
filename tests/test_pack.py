@@ -82,9 +82,37 @@ def test_eval_runner_end_to_end(tmp_path):
     assert results["skills"]["category"] == "SEC"
 
 
-def test_session_start_hook_injects_core_card():
-    res = subprocess.run([sys.executable, str(ROOT / "skills" / "secure-coding" / "scripts" / "hook_session_start.py")],
-                         capture_output=True, text=True)
+SESSION_HOOK = ROOT / "skills" / "secure-coding" / "scripts" / "hook_session_start.py"
+
+
+def run_session_hook(project_dir, **env):
+    import os
+    e = {**os.environ, "CLAUDE_PROJECT_DIR": str(project_dir), **env}
+    e.pop("SECUREVIBE_SESSION_CONTEXT", None) if "SECUREVIBE_SESSION_CONTEXT" not in env else None
+    return subprocess.run([sys.executable, str(SESSION_HOOK)], capture_output=True, text=True, env=e)
+
+
+def test_session_start_hook_injects_core_card(tmp_path):
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "app.py").write_text("print('hi')\n")
+    res = run_session_hook(tmp_path)
     assert res.returncode == 0
     ctx = json.loads(res.stdout)["hookSpecificOutput"]["additionalContext"]
     assert core_card(load_skills()[0]) in ctx
+
+
+def test_session_start_hook_skips_non_code_folders(tmp_path):
+    (tmp_path / "notes.txt").write_text("shopping list\n")
+    res = run_session_hook(tmp_path)
+    assert res.returncode == 0 and res.stdout.strip() == ""
+    forced = run_session_hook(tmp_path, SECUREVIBE_SESSION_CONTEXT="on")
+    assert "SECURE CODING CORE CARD" in forced.stdout
+
+
+def test_post_edit_hook_does_not_advertise_suppression(tmp_path):
+    f = tmp_path / "app.py"
+    f.write_text("import subprocess\ndef run(name):\n    subprocess.run('ping ' + name, shell=True)\n")
+    res = subprocess.run([sys.executable, str(HOOK)], input=json.dumps({"tool_input": {"file_path": str(f)}}),
+                         capture_output=True, text=True)
+    assert res.returncode == 2
+    assert "ignore[" not in res.stderr

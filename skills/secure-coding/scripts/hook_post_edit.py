@@ -37,8 +37,10 @@ def main() -> int:
     advisory = [f for f in findings if f.severity == "medium" and f not in blocking]
 
     if blocking:
-        print("Secure Vibe Coding found security issues in the file you just wrote. Fix them now "
-              "(or, if a finding is a verified false positive, add `secure-vibe-coding: ignore[RULE-ID] reason` on that line):\n"
+        # Don't advertise the suppression comment here: agents under pressure take the easy exit.
+        # Humans can still suppress verified false positives (see README).
+        print("Secure Vibe Coding found security issues in the file you just wrote. Fix the code now. "
+              "If you believe a finding is a false positive, leave the code as is and tell the user which rule and why:\n"
               + secscan.render_text(blocking, color=False), file=sys.stderr)
         return 2
     if advisory:
