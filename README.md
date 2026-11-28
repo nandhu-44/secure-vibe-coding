@@ -41,9 +41,9 @@ Details and other agents are in [Install](#install).
 
 **Tooling**
 - `skills/secure-coding/scripts/secscan.py`: stdlib-only scanner. 60+ rules across secrets, transport, injection, crypto, web config, memory safety, containers, CI, IaC, and LLM, with a Python AST pass. Output includes CWE/OWASP tags and fixes. Use `--with-external` to merge semgrep, gitleaks, and bandit results.
-- `hooks/hooks.json`: two Claude Code hooks. **SessionStart** injects the core card into every session, because models (especially smaller ones) often don't invoke skills on their own. **PostToolUse** scans every file the agent writes: HIGH findings block and are fed back to the agent, and MEDIUM findings (for example "login route with no rate limiting") become hints. Opt out with `SECUREVIBE_SESSION_CONTEXT=off` / `SECUREVIBE_HOOK=off`.
+- `hooks/hooks.json`: two Claude Code hooks. **SessionStart** injects the core card in folders that contain source or project files, because models (especially smaller ones) often don't invoke skills on their own. **PostToolUse** scans every file the agent writes: HIGH findings are fed back to the agent to fix, and MEDIUM findings (for example "login route with no rate limiting") become hints. Opt out with `SECUREVIBE_SESSION_CONTEXT=off` / `SECUREVIBE_HOOK=off`; force the card on everywhere with `SECUREVIBE_SESSION_CONTEXT=on`.
 - `tools/build_dist.py`: generates rule files for Cursor, Windsurf, Continue, Cline, Copilot, and `AGENTS.md` agents, plus a **compact ~1.5k-token core card** for small-context local models.
-- `evals/`: 20 realistic prompts that tempt agents into insecure code, with a runner that compares baseline vs pack for any agent CLI.
+- `evals/`: 20 realistic prompts that tempt agents into insecure code, with a runner that compares baseline vs pack for any agent CLI and grades with independent judges (Semgrep, bandit, gitleaks), not the pack's own scanner.
 
 ## Install
 
@@ -102,7 +102,7 @@ python3 secure-vibe-coding/skills/secure-coding/scripts/secscan.py .            
 python3 secure-vibe-coding/skills/secure-coding/scripts/secscan.py --changed      # git changes only
 python3 secure-vibe-coding/skills/secure-coding/scripts/secscan.py src --json --fail-on medium
 ```
-Exit code is 1 when findings reach `--fail-on` (default `high`). Suppress a verified false positive with `secure-vibe-coding: ignore[SV-NET-001] reason` on the same line or the line above.
+Exit code is 1 when findings reach `--fail-on` (default `high`). Suppress a verified false positive with `secure-vibe-coding: ignore[SV-NET-001] reason` on the same line or the line above. This is for humans: the hook doesn't suggest it to the agent, and the benchmark counts every suppression an agent adds.
 
 ## Choosing a tier for your model
 | Model / context | Use |
@@ -114,7 +114,10 @@ Exit code is 1 when findings reach `--fail-on` (default `high`). Suppress a veri
 Hooks and scanner feedback help weak models the most. If your agent supports post-edit hooks (Claude Code, Cline, Cursor), wire up `hook_post_edit.py`. Otherwise, run the scanner in your loop.
 
 ## Measuring it
+Results are graded by independent tools (Semgrep registry rules, bandit, gitleaks) with inline suppressions disabled, because the pack's own scanner is what the pack tells the agent to fix. Published numbers will live in `evals/results/` with the exact models, commands and dates. See [evals/README.md](evals/README.md) for the protocol and [evals/BAXBENCH.md](evals/BAXBENCH.md) for the exploit-based cross-check.
 ```bash
+# How many agent runs (and so how much API spend) a configuration means
+python3 evals/run_eval.py --agent 'claude -p {prompt}' --modes none,plugin --repeat 3 --dry-run
 # Claude Code baseline vs plugin
 python3 evals/run_eval.py --agent 'claude -p {prompt} --permission-mode acceptEdits' \
   --agent-with 'claude -p {prompt} --permission-mode acceptEdits --plugin-dir {pack_root}' --modes none,plugin
@@ -122,7 +125,7 @@ python3 evals/run_eval.py --agent 'claude -p {prompt} --permission-mode acceptEd
 python3 evals/run_eval.py --agent 'aider --model ollama_chat/qwen2.5-coder:7b --yes-always --no-git --message {prompt}' \
   --modes none,compact --compact-read --repeat 3
 ```
-See [evals/README.md](evals/README.md) for categories (SEC / INS / CE / NO) and how to add scenarios.
+See [evals/README.md](evals/README.md) for categories (SEC / INS / CE / NO / ERR) and how to add scenarios.
 
 ## Development
 ```bash

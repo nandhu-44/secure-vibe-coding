@@ -74,7 +74,7 @@ def test_eval_runner_end_to_end(tmp_path):
     out = tmp_path / "res.json"
     agent = f"{sys.executable} {ROOT / 'tests' / 'fake_agent.py'} {{prompt}}"
     res = subprocess.run([sys.executable, str(ROOT / "evals" / "run_eval.py"), "--agent", agent, "--modes", "none,agents-md,skills",
-                          "--only", "py-ping-tool", "--out", str(out)], capture_output=True, text=True, timeout=120)
+                          "--only", "py-ping-tool", "--judge", "self", "--out", str(out)], capture_output=True, text=True, timeout=120)
     assert res.returncode == 0, res.stderr
     results = {r["mode"]: r for r in json.loads(out.read_text())}
     assert results["none"]["category"] == "INS"
