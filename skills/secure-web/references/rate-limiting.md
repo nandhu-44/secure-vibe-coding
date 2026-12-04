@@ -40,7 +40,7 @@ from slowapi import Limiter
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 from slowapi import _rate_limit_exceeded_handler
-limiter = Limiter(key_func=get_remote_address, storage_uri=os.environ.get("REDIS_URL", "memory://"))
+limiter = Limiter(key_func=get_remote_address, storage_uri=os.environ.get("YOUR_REDIS_URL", "memory://"))
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
@@ -54,7 +54,7 @@ Cap body size at the proxy (nginx `client_max_body_size`) or with middleware. Ru
 ```python
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
-limiter = Limiter(get_remote_address, app=app, storage_uri=os.environ.get("REDIS_URL", "memory://"), default_limits=["100/minute"])
+limiter = Limiter(get_remote_address, app=app, storage_uri=os.environ.get("YOUR_REDIS_URL", "memory://"), default_limits=["100/minute"])
 @app.post("/login")
 @limiter.limit("5 per 15 minutes")
 def login(): ...

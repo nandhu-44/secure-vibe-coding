@@ -20,9 +20,10 @@ For every new rule, add a vulnerable line to `tests/fixtures/vulnerable/` with a
 
 ## Workflow
 ```bash
-python3 -m pytest tests -q          # scanner, hook, lint, dist freshness, eval runner
+python3 -m pytest tests -q          # scanner, hook, lint, dist & directory freshness, eval runner
 python3 tools/lint_skills.py        # frontmatter + links
 python3 tools/build_dist.py         # regenerate dist/ after editing any SKILL.md
+python3 tools/build_directory.py    # regenerate directory/ after editing skills or manifest
 ```
 
 ## Evals

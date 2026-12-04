@@ -16,7 +16,7 @@ app.use(express.json({ limit: "100kb" }));
 app.use(cors({ origin: process.env.ALLOWED_ORIGINS!.split(","), credentials: true }));
 app.use("/api", rateLimit({ windowMs: 60_000, limit: 100 }));
 app.use(session({
-  secret: requireEnv("SESSION_SECRET"),
+  secret: requireEnv("YOUR_SESSION_SECRET"),
   resave: false, saveUninitialized: false, name: "__Host-sid",
   cookie: { httpOnly: true, secure: true, sameSite: "lax", maxAge: 8 * 3600_000 },
   store: redisStore,                              // never MemoryStore in prod

@@ -10,13 +10,13 @@ from flask_wtf.csrf import CSRFProtect       # for cookie-session form apps
 
 app = Flask(__name__)
 app.config.update(
-    SECRET_KEY=os.environ["FLASK_SECRET_KEY"],
+    SECRET_KEY=os.environ["YOUR_FLASK_SECRET_KEY"],
     SESSION_COOKIE_SECURE=True, SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
     MAX_CONTENT_LENGTH=2 * 1024 * 1024,
 )
 Talisman(app, content_security_policy={"default-src": "'self'"}, force_https=True)
 CSRFProtect(app)
-limiter = Limiter(get_remote_address, app=app, storage_uri=os.environ.get("REDIS_URL", "memory://"), default_limits=["100/minute"])
+limiter = Limiter(get_remote_address, app=app, storage_uri=os.environ.get("YOUR_REDIS_URL", "memory://"), default_limits=["100/minute"])
 
 @app.get("/notes/<int:note_id>")
 @login_required

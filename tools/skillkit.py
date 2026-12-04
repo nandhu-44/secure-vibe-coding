@@ -1,6 +1,7 @@
 """Shared helpers for reading SKILL.md files (stdlib only)."""
 from __future__ import annotations
 
+import filecmp
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -82,3 +83,14 @@ def rewrite_links(body: str, skill_dir: Path, base: str) -> str:
     body = body.replace("${CLAUDE_SKILL_DIR}/../", base + "skills/")
     body = body.replace("${CLAUDE_SKILL_DIR}/", base + skill_dir.relative_to(ROOT).as_posix() + "/")
     return LINK_RE.sub(repl, body)
+
+
+def dirs_equal(a: Path, b: Path) -> bool:
+    cmp = filecmp.dircmp(a, b)
+    if cmp.left_only or cmp.right_only or cmp.diff_files or cmp.funny_files:
+        return False
+    for sub in cmp.common_dirs:
+        if not dirs_equal(a / sub, b / sub):
+            return False
+    return all((a / f).read_bytes() == (b / f).read_bytes() for f in cmp.common_files)
+

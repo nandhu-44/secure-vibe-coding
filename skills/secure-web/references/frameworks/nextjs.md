@@ -17,7 +17,7 @@
    ```
 2. **Validate all action arguments** with zod. TypeScript types do not exist at runtime.
 3. **Data Access Layer**: centralize DB reads in `server-only` modules (`import "server-only"`) that check auth and return DTOs. Never pass full DB rows (with `passwordHash`, emails, tokens) into client components, because props get serialized to the browser.
-4. **Secrets**: only `process.env.X` in server code. Anything `NEXT_PUBLIC_*` is shipped to every visitor.
+4. **Secrets**: only server-side environment variables (e.g. `process.env.YOUR_API_KEY`) in server code. Anything `NEXT_PUBLIC_*` is shipped to every visitor.
 5. **Headers/CSP** in `next.config.js` `headers()` or middleware. Use nonce-based CSP for scripts.
 6. **Rate-limit** Server Actions and auth routes (`@upstash/ratelimit`). See rate-limiting.md.
 7. **`dangerouslySetInnerHTML`** only with DOMPurify-sanitized content (`isomorphic-dompurify`).

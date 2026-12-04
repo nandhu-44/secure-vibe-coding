@@ -19,6 +19,7 @@ jobs:
       - run: python -m pip install pytest==8.3.4
       - run: python tools/lint_skills.py
       - run: python tools/build_dist.py --check
+      - run: python tools/build_directory.py --check
       - run: python -m pytest tests -q
       - name: Dogfood - scan this repo (fixtures excluded)
-        run: python skills/secure-coding/scripts/secscan.py skills tools evals hooks .github
+        run: python skills/secure-coding/scripts/secscan.py skills tools evals hooks .github directory

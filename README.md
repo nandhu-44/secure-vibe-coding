@@ -28,6 +28,13 @@ Secure Vibe Coding is a pack of [Agent Skills](https://code.claude.com/docs/en/s
 
 Details and other agents are in [Install](#install).
 
+## Two editions
+
+| Edition | Where to install | What's included |
+|---|---|---|
+| **Full edition** (recommended) | Repo root via Claude Code marketplace (`claude plugin marketplace add nandhu-44/secure-vibe-coding`) or [skills.sh](https://www.skills.sh/nandhu-44/secure-vibe-coding) | All 6 skills + dependency-free `secscan.py` scanner + `SessionStart` core-card hook + `PostToolUse` auto-scan hook |
+| **Directory edition** | [`directory/`](directory/) via Anthropic's plugin directory (claude.ai, Cowork, and synced Claude Code) | Skills-only Markdown guidance and references (no hooks or executable scripts, matching Anthropic's directory policy) |
+
 ## What's inside
 
 | Skill | Use when | Highlights |
@@ -129,8 +136,9 @@ See [evals/README.md](evals/README.md) for categories (SEC / INS / CE / NO / ERR
 
 ## Development
 ```bash
-python3 -m pytest tests -q      # scanner fixtures, hook, lint, dist freshness, eval runner
-python3 tools/build_dist.py     # regenerate dist/ after editing skills
+python3 -m pytest tests -q        # scanner fixtures, hook, lint, dist & directory freshness, eval runner
+python3 tools/build_dist.py       # regenerate dist/ after editing skills
+python3 tools/build_directory.py  # regenerate directory/ after editing skills or manifest
 ```
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 

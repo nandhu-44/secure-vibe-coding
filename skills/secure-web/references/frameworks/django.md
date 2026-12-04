@@ -3,7 +3,7 @@
 ## settings.py (production)
 ```python
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
-SECRET_KEY = env("DJANGO_SECRET_KEY")                  # no default
+SECRET_KEY = env("YOUR_DJANGO_SECRET_KEY")             # no default
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS")
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")  # only behind a trusted proxy
 SECURE_SSL_REDIRECT = True
