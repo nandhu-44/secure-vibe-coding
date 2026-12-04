@@ -41,6 +41,11 @@ This is the **Anthropic Plugin Directory edition**, packaged as pure Markdown sk
 - "Write a Next.js and Supabase todo app with row-level security policies so users only see their own items."
 - "Review my authentication routes for missing authorization, rate limiting, and session cookie issues."
 
+## Install
+
+- **claude.ai and Cowork:** add *Secure Vibe Coding* from the plugin directory.
+- **Claude Code:** `/plugin install secure-vibe-coding --marketplace nandhu-44/secure-vibe-coding` (Claude Code 2.1.275 or later). This installs the full edition described below.
+
 ## Full edition (Claude Code hooks & scanner)
 
 For Claude Code and local/open-weight models, the full edition in the [Secure Vibe Coding repository](https://github.com/nandhu-44/secure-vibe-coding) adds the always-on `SessionStart` core-card hook, the `PostToolUse` auto-scan hook, and the dependency-free `secscan.py` scanner.
@@ -129,7 +134,23 @@ def transform_skill_md(skill_name: str, text: str) -> str:
     return out
 
 
+SCANNER_IDS = re.compile(r"(?:;\s*)?(?:scanner\s+)?SV-[A-Z0-9]+-(?:\*|\d+(?:/\d+)*)(?:,\s*SV-[A-Z0-9]+-(?:\*|\d+(?:/\d+)*))*(?:;\s*)?")
+
+
+def strip_scanner_ids(text: str) -> str:
+    """Drop secscan rule IDs (SV-...) from the OWASP mapping: this edition ships no scanner."""
+    def clean(line: str) -> str:
+        if not line.startswith("|") or "SV-" not in line:
+            return line
+        cells = line.split(" | ")
+        cells[-1] = SCANNER_IDS.sub("; ", cells[-1]).strip("; ").rstrip(" |").strip("; ") + " |"
+        return " | ".join(cells)
+    return "\n".join(clean(l) for l in text.split("\n"))
+
+
 def transform_reference(rel_posix: str, text: str) -> str:
+    if rel_posix == "skills/secure-web/references/owasp-top10-2025.md":
+        return strip_scanner_ids(text)
     if rel_posix == "skills/secure-coding/references/self-review.md":
         old, new = SELF_REVIEW_REPL
         if old not in text:

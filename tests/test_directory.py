@@ -101,3 +101,8 @@ def test_directory_readme_meets_policy():
     assert len(words) >= 40, f"README too short outside code blocks: {len(words)} words"
     assert not re.search(r"\b(npx|uvx|bunx|pipx run)\b", readme), "unpinned package launcher in directory/README.md"
     assert not re.search(r"`[^`]*\.png[^`]*`", readme, re.I), "backticked image path in directory/README.md"
+
+
+def test_directory_does_not_cite_scanner_rule_ids():
+    hits = [str(p) for p in DIR_ROOT.rglob("*.md") if re.search(r"\bSV-[A-Z0-9]+-", p.read_text(encoding="utf-8"))]
+    assert not hits, f"scanner rule IDs in a scanner-less edition: {hits}"

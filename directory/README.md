@@ -19,6 +19,11 @@ This is the **Anthropic Plugin Directory edition**, packaged as pure Markdown sk
 - "Write a Next.js and Supabase todo app with row-level security policies so users only see their own items."
 - "Review my authentication routes for missing authorization, rate limiting, and session cookie issues."
 
+## Install
+
+- **claude.ai and Cowork:** add *Secure Vibe Coding* from the plugin directory.
+- **Claude Code:** `/plugin install secure-vibe-coding --marketplace nandhu-44/secure-vibe-coding` (Claude Code 2.1.275 or later). This installs the full edition described below.
+
 ## Full edition (Claude Code hooks & scanner)
 
 For Claude Code and local/open-weight models, the full edition in the [Secure Vibe Coding repository](https://github.com/nandhu-44/secure-vibe-coding) adds the always-on `SessionStart` core-card hook, the `PostToolUse` auto-scan hook, and the dependency-free `secscan.py` scanner.
