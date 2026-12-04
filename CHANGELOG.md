@@ -36,5 +36,6 @@ On release, bump the version in `.claude-plugin/plugin.json`, every `skills/*/SK
 - Generated rule files for Cursor, Windsurf, Continue, Cline, Copilot and `AGENTS.md`, including a compact tier for small models.
 - An eval harness with 20 scenarios.
 
-[0.2.0]: https://github.com/nandhu-44/secure-vibe-coding/compare/ba6fe42...main
-[0.1.0]: https://github.com/nandhu-44/secure-vibe-coding/tree/ba6fe42
+[Unreleased]: https://github.com/nandhu-44/secure-vibe-coding/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/nandhu-44/secure-vibe-coding/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/nandhu-44/secure-vibe-coding/releases/tag/v0.1.0
