@@ -29,7 +29,7 @@ import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 SEVERITIES = {"low": 1, "medium": 2, "high": 3}
 RULES_DIR = Path(__file__).resolve().parent / "rules"
 MAX_FILE_BYTES = 1_000_000

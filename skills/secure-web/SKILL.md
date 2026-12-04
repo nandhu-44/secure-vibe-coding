@@ -4,7 +4,7 @@ description: Secure patterns for web apps and APIs. Use when building or editing
 license: Apache-2.0
 allowed-tools: Bash(python3 ${CLAUDE_SKILL_DIR}/../secure-coding/scripts/secscan.py *)
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   pack: secure-vibe-coding
   standards: "OWASP Top 10 2025, OWASP API Security Top 10 2023, ASVS 5.0"
 ---

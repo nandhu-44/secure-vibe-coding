@@ -1,7 +1,7 @@
 {
   "name": "secure-vibe-coding",
   "displayName": "Secure Vibe Coding",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Secure-by-default coding skills for AI agents: core rules, web/API, low-level C/C++/Rust, supply chain & infra, AI/LLM features, and security review.",
   "author": {
     "name": "nandhu-44",

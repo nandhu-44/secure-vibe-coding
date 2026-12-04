@@ -116,3 +116,16 @@ def test_post_edit_hook_does_not_advertise_suppression(tmp_path):
                          capture_output=True, text=True)
     assert res.returncode == 2
     assert "ignore[" not in res.stderr
+
+
+def test_versions_match_everywhere():
+    """plugin.json, every SKILL.md and the scanner must carry the same version (bump them together on release)."""
+    import re
+    expected = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())["version"]
+    found = {"skills/secure-coding/scripts/secscan.py": re.search(r'^VERSION = "([^"]+)"', (ROOT / "skills" / "secure-coding" / "scripts" / "secscan.py").read_text(), re.M).group(1),
+             "directory/.claude-plugin/plugin.json": json.loads((ROOT / "directory" / ".claude-plugin" / "plugin.json").read_text())["version"]}
+    for s in load_skills():
+        found[f"skills/{s.name}/SKILL.md"] = s.fields.get("metadata", {}).get("version")
+    mismatched = {k: v for k, v in found.items() if v != expected}
+    assert not mismatched, f"plugin.json says {expected}, but: {mismatched}"
+    assert re.search(rf"^## \[{re.escape(expected)}\]", (ROOT / "CHANGELOG.md").read_text(), re.M), "CHANGELOG.md has no entry for this version"

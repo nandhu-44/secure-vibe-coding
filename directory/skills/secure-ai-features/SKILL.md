@@ -3,7 +3,7 @@ name: secure-ai-features
 description: Secure patterns for applications that embed LLMs or agents. Use when writing code that calls OpenAI/Anthropic/Gemini/Ollama/LiteLLM or other model APIs, builds chatbots, RAG pipelines, embeddings/vector search, function/tool calling, AI agents, MCP servers or clients, LLM-generated SQL/code/HTML, or AI features exposed to users. Prevents prompt injection impact, excessive agency, insecure output handling, leaked keys/system prompts, cross-tenant RAG leaks, and unbounded cost (denial of wallet).
 license: Apache-2.0
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   pack: secure-vibe-coding
   standards: "OWASP Top 10 for LLM Applications 2025, OWASP Agentic AI Threats, MCP security best practices"
 ---

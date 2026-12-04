@@ -3,7 +3,7 @@ name: secure-coding
 description: Core secure-by-default rules for any code change. Use whenever you create, modify, or generate application code, scripts, or config, before and after writing it. Gives the Never/Always core card, a 30-second threat check, and a post-write self-check (scanner + one review pass) so generated code avoids hardcoded secrets, injection, plaintext endpoints, missing authorization, missing rate limits, and logic flaws. For domain depth, the matching secure-web, secure-lowlevel, secure-supply-chain-infra, or secure-ai-features skill applies too.
 license: Apache-2.0
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   pack: secure-vibe-coding
   standards: "OWASP Top 10 2025, ASVS 5.0, CWE Top 25, OpenSSF AI code assistant guide"
 ---

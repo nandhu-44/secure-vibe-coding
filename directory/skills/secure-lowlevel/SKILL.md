@@ -3,7 +3,7 @@ name: secure-lowlevel
 description: Memory-safe and exploit-resistant patterns for low-level code. Use when writing or editing C, C++, Objective-C, Rust unsafe/FFI, Go cgo/unsafe, Zig, embedded/firmware, kernel modules, parsers, network protocol handlers, file-format decoders, or any code using pointers, buffers, manual memory management, length fields, or system calls. Prevents buffer overflows, out-of-bounds reads, integer overflow, use-after-free, double free, format-string bugs, uninitialized memory, TOCTOU races, compiler-removed secret wiping, and missing hardening flags.
 license: Apache-2.0
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   pack: secure-vibe-coding
   standards: "SEI CERT C/C++, CWE Top 25, OpenSSF Compiler Hardening Guide, MISRA (subset)"
 ---

@@ -3,7 +3,7 @@ name: secure-review
 description: Security review / audit of existing code or a diff. Use when the user asks to "review for security", "audit", "is this secure", "find vulnerabilities", "check before deploy/launch", "harden this app", or wants a pre-commit/pre-PR security check of vibe-coded projects. Runs a structured manual review (and optional local scanners like semgrep/gitleaks/bandit if installed and approved) for access control, business logic, secrets, injection, and configuration, and reports prioritized findings with CWE IDs and concrete fixes.
 license: Apache-2.0
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   pack: secure-vibe-coding
 ---
 

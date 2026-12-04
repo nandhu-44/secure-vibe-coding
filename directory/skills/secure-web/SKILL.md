@@ -3,7 +3,7 @@ name: secure-web
 description: Secure patterns for web apps and APIs. Use when building or editing routes/endpoints/controllers, REST or GraphQL APIs, login/signup/password reset/OAuth/sessions/JWT, forms, file uploads, webhooks, payments/checkout/coupons, admin panels, multi-tenant data access, CORS/CSP/cookies, or server-side URL fetching, in Express, Next.js, FastAPI, Django, Flask, Spring, Go, Laravel, Rails and similar. Prevents IDOR/broken access control, injection, XSS, CSRF, SSRF, missing rate limits, mass assignment, and business-logic flaws.
 license: Apache-2.0
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   pack: secure-vibe-coding
   standards: "OWASP Top 10 2025, OWASP API Security Top 10 2023, ASVS 5.0"
 ---

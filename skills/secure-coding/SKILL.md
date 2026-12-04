@@ -4,7 +4,7 @@ description: Core secure-by-default rules for any code change. Use whenever you 
 license: Apache-2.0
 allowed-tools: Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/secscan.py *)
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   pack: secure-vibe-coding
   standards: "OWASP Top 10 2025, ASVS 5.0, CWE Top 25, OpenSSF AI code assistant guide"
 ---

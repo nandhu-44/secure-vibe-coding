@@ -3,7 +3,7 @@ name: secure-supply-chain-infra
 description: Secure dependencies, builds, containers, CI/CD and cloud config. Use when adding or upgrading packages (npm, pip, cargo, go, maven, gems, composer), writing package.json/requirements/pyproject/lockfiles, Dockerfiles or compose files, GitHub Actions/GitLab CI workflows, Terraform/OpenTofu/CloudFormation/Pulumi, Kubernetes/Helm manifests, nginx configs, or deployment scripts. Prevents hallucinated/typosquatted packages (slopsquatting), unpinned versions and actions, CI script injection, leaked build secrets, root containers, public buckets, and over-privileged IAM.
 license: Apache-2.0
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   pack: secure-vibe-coding
   standards: "OWASP A03:2025, SLSA v1.1, OpenSSF Scorecard, CIS Docker/Kubernetes benchmarks, NIST SSDF"
 ---

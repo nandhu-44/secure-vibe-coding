@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Workflows pin actions to full commit SHAs; this keeps those pins (and their # vX.Y comments) current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week after a release before proposing it, so compromised versions are usually caught first.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
